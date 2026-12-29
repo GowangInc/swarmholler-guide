@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarmholler · Compact setup for Windows and Linux</title>
+<meta name="description" content="Build an offline book search on Windows with WSL or on Ubuntu. Start with Gutenberg and Z-Library, then add LibGen and Z-Library 3 without mirroring the archive.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#008484;color:#0b1025;font:17px/1.5 Arial,sans-serif;padding:clamp(5px,3vw,42px)}main,nav a,button{background:#c7c8ca;border:2px solid;border-color:white #171820 #171820 white;box-shadow:inset -2px -2px #777984,inset 2px 2px #e7e7e7}main{max-width:860px;margin:auto;padding:5px;box-shadow:5px 5px #00444b}header{background:linear-gradient(100deg,#00017b,#1168b2);color:white;padding:5px 10px;font:bold 16px/1.4 Arial,sans-serif}header span{float:right;letter-spacing:.1em}section,footer{padding:0 clamp(12px,4vw,38px) 18px}a{color:#00008a;text-underline-offset:3px}nav{display:flex;gap:5px;flex-wrap:wrap;padding:9px 0}nav a,button{color:#08081c;text-decoration:none;font: bold 15px/1.4 Arial,sans-serif;padding:8px 13px;cursor:pointer}nav a:active,button:active{border-color:#1b1c25 white white #1b1c25}a:focus-visible,button:focus-visible{outline:3px dashed #bc2355;outline-offset:2px}h1,h2,p{margin:0}p+p,.terminal+p,details+p{margin-top:.8em}h2{font-size:clamp(23px,4vw,29px);line-height:1.2;color:#00016a;margin:12px 0}h2 small{font:700 .68em monospace;color:#fff;background:#010475;padding:3px 6px;vertical-align:3px}h3{font-size:19px;margin:1em 0 .3em}code{font-size:.93em;overflow-wrap:anywhere}.cover{position:relative;isolation:isolate;overflow:hidden;text-align:center;color:#fff;background:radial-gradient(ellipse at bottom,#971460,transparent 67%),repeating-linear-gradient(0deg,#10072b 0 2px,#120e36 2px 4px);border:3px inset #eee;margin-top:6px;padding:27px 4px 42px}.cover:before{position:absolute;content:'';inset:0;z-index:-2;background:radial-gradient(#f5fbff 1px,transparent 1.5px) 0 0/87px 67px,radial-gradient(#9c84ff 1px,transparent 1.5px) 20px 10px/47px 33px}.cover:after{content:'';position:absolute;inset:77% -25% -60%;background:repeating-linear-gradient(90deg,#ff50d1 0 2px,transparent 2px 6%),repeating-linear-gradient(#ff50d1 0 2px,transparent 2px 22px),#370065;transform:perspective(95px) rotateX(50deg);transform-origin:top;border-top:3px solid #ffc2f4;z-index:-1}.cover b{font:700 clamp(12px,2.6vw,18px) monospace;color:#7bfff8;letter-spacing:.12em}h1{font:italic 1000 clamp(31px,10vw,95px)/1.15 'DejaVu Sans',Arial,sans-serif;letter-spacing:-.085em;transform:scaleX(.95);background:linear-gradient(#fff 10%,#00bfff 42%,#fff 48%,#360568 49%,#f739ca 68%,#fff 86%);color:transparent;background-clip:text;filter:drop-shadow(2px 3px #420878);-webkit-text-stroke:1px #fff;margin:7px 0 13px}.cover strong{color:#ffef85;font:bold clamp(13px,2.3vw,19px) monospace}.summary{padding-top:12px}.summary p{font-size:1.06em}table{width:100%;border-collapse:collapse;background:#f5f6fb;margin:15px 0 10px;font-size:.96em}th,td{padding:8px 10px;text-align:left;border:1px solid #8c8c98}th{background:#020578;color:white}td:last-child,th:last-child{text-align:right;white-space:nowrap}summary{font-weight:bold;cursor:pointer;color:#030361;padding:10px 0}details{border-top:2px groove white;margin-top:14px}details p{padding-bottom:10px}.terminal{background:#0e0c22;color:#dcffeb;margin:13px 0;border:3px inset #eee}.bar{background:#252049;display:flex;align-items:center;justify-content:space-between;color:#72fff3;font:700 14px monospace;padding:4px 6px 4px 14px}button{padding:5px 13px}pre{margin:0;padding:15px;font:15px/1.65 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}footer{border-top:2px groove white;padding-top:16px;margin-top:10px}footer a{display:inline-block;margin:0 14px 8px 0}strong{color:#090947}kbd{background:#efefef;border:1px solid #777;border-bottom:2px solid #444;padding:0 3px;white-space:nowrap}@media(max-width:540px){body{font-size:16px}nav a{flex:auto;text-align:center;padding:7px 6px}pre{font-size:14px;padding:10px}header{font-size:13px}th,td{padding:6px}h1{-webkit-text-stroke:.5px #fff}.cover{padding-bottom:36px}.cover b{letter-spacing:.035em}}@media(forced-colors:active){h1{color:CanvasText;filter:none;-webkit-text-stroke:0}}
+.cover:after{top:85%}
+.cover strong{display:block;line-height:1.35}
+</style>
+<main>
+<header><span aria-hidden="true">_ □ ×</span>SWARMHOLLER &nbsp; / &nbsp; SETUP.NFO</header>
+<div class="cover"><b>★ &nbsp; THE COMPACT EDITION &nbsp; ★</b><h1>SWARMHOLLER</h1><strong>OFFLINE BOOK SEARCH</strong></div>
+<nav aria-label="Guide"><a href="#windows">Windows</a><a href="#ubuntu">Ubuntu</a><a href="#catalogs">Add catalogs</a><a href="#save">Find a file</a><a href="https://github.com/emberian/swarmholler/blob/main/GUIDE.md">Official install ↗</a></nav>
+<section class="summary">
+<p><strong>Looking for an alternative to searching Anna’s Archive online?</strong> Swarmholler lets you search a copy of the catalog on your PC. After setup, you can look up titles, authors and editions without an internet connection. Getting a book still requires an online source.</p>
+<table><thead><tr><th>Example installation</th><th>Records</th></tr></thead><tbody><tr><td>Starter: Z-Library 2 + Project Gutenberg</td><td>11,861,725</td></tr><tr><td>LibGen fiction and nonfiction</td><td>7,669,555</td></tr><tr><td>Z-Library 3</td><td>2,630,955</td></tr></tbody></table>
+<p><strong>22.16 million records in 11.1 GB</strong> on one Linux installation. Catalogs overlap, so this is not a count of unique books. You can stop at the starter catalog, which used about 3 GB.</p>
+<details><summary>Where the 11.1 GB went and how to keep it small</summary>
+<p>Databases and file mappings used 5.49 GB, retained import files 2.85 GB, cached torrent file lists 2.65 GB, and the program and dependencies about 0.10 GB. That example kept 14,609 file lists, mainly for LibGen and Z-Library. Ubuntu, temporary build space and downloaded books are extra.</p>
+<p>Use the default slim fetch below. Skip the 260 GB compressed archive indexes and the 21.6 GB full manifest mirror. A manifest is a torrent’s file list. Swarmholler can request one when needed, so your cache can start much smaller. Some archived lists may be unavailable.</p>
+</details></section>
+<section id="windows"><h2><small>01</small> Windows: install Ubuntu</h2>
+<p>On Windows 11 or Windows 10 build 19041 or later, run Ubuntu through the Windows Subsystem for Linux (WSL 2). If you already use Ubuntu 24.04, skip to step 2.</p>
+<p>Open Start, search for <strong>PowerShell</strong>, right-click it and choose <strong>Run as administrator</strong>. Run this once:</p>
+<div class="terminal"><div class="bar">PowerShell · Administrator</div><pre>wsl --install -d Ubuntu-24.04</pre></div>
+<p>Restart Windows if prompted. Open <strong>Ubuntu 24.04</strong> from Start and create a Linux username and password. Type the password even though it won’t appear on screen. Run every remaining command in Ubuntu, not PowerShell. <a href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsoft’s WSL instructions</a></p></section>
+<section id="ubuntu"><h2><small>02</small> Build your first catalog</h2>
+<p>Start here on Ubuntu 24.04, including Ubuntu in WSL. Allow at least <strong>7 GiB free</strong> inside Linux for this build. Use your Linux home folder so that unused parts of the source files take up less space. Wait for each block to finish. If a command fails, stop and check the error.</p>
+<div class="terminal"><div class="bar">Ubuntu · install tools</div><pre>cd ~
+sudo apt update &amp;&amp; sudo apt install git curl python3-venv aria2</pre></div>
+<p>Approve the package installation when prompted. Use a fresh folder for the first build. If you already built the catalog, use <a href="#restart">the restart commands</a> instead.</p>
+<div class="terminal"><div class="bar">Ubuntu · first build only</div><pre>git clone https://github.com/emberian/swarmholler.git &amp;&amp; cd swarmholler &amp;&amp;
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp;
+python -m pip install duckdb==2.0.1 orjson isal &amp;&amp;
+python fetch.py &amp;&amp; python build.py &amp;&amp;
+./swarmholler --serve</pre></div>
+<p>When a local address appears, leave Ubuntu open. In your usual browser, open <a href="http://localhost:8743/">http://localhost:8743/</a> on the same PC. Try <strong>Pride and Prejudice</strong> by <strong>Austen</strong>. Look for Gutenberg #1342. This starter search needs no API key.</p></section>
+<section id="catalogs"><h2><small>03</small> Optional: add book catalogs</h2>
+<p>For more editions and file links, press <kbd>Ctrl+C</kbd> in the same Ubuntu terminal to stop the server. Leave at least <strong>12 GiB free</strong> for the next step. The first command retrieves a list of releases and checks it against the project’s published checksums.</p>
+<div class="terminal"><div class="bar">Ubuntu · link the starter catalog</div><pre>python aa_sync.py bootstrap &amp;&amp;
+python map_torrents.py aa-index/torrents.json</pre></div>
+<p><strong>Before continuing:</strong> the tables command joins a public BitTorrent swarm. Peers can see your IP address and may receive pieces from your computer. It fetches five metadata tables (about 1.73 GiB compressed). This is the standard upstream route; the measured installation selected just the three book-related tables. Neither route downloads the whole book collection.</p>
+<div class="terminal"><div class="bar">Ubuntu · LibGen + Z-Library 3</div><pre>python aa_sync.py tables &amp;&amp;
+python libgen.py build &amp;&amp;
+python zlib3.py build &amp;&amp;
+python zlib3.py map aa-index/native/*/mariadb/*zlib3_files*.dat.gz aa-index/torrents.json &amp;&amp;
+python inventory.py &amp;&amp; ./swarmholler --serve</pre></div>
+<p>Refresh the browser. Open <strong>Local index coverage</strong> to check all three catalogs. If an import stopped, retry only the failed step and continue from there. Completed database builds refuse to overwrite existing files.</p>
+<details><summary>Optional: cache a small batch of torrent file lists</summary><p>Stop the server with Ctrl+C first. This requests up to 18 archived manifests over HTTPS for LibGen fiction, nonfiction and Z-Library. Repeat only if you want a larger cache. An archived file list cannot tell you whether anyone is sharing the file today.</p>
+<div class="terminal"><div class="bar">Ubuntu · limited cache</div><pre>python gather_manifests.py aa-index/torrents.json --groups libgen_rs_fic,libgen_rs_non_fic,zlib --limit 18</pre></div></details></section>
+<section id="save"><h2><small>04</small> Find and save a book</h2>
+<p>Choose <strong>All local</strong>. Search by title and author, then check the language, edition and format. A Gutenberg link opens the book’s page. <strong>Save via BitTorrent</strong> requests one mapped file and checks it against the catalog. Only download material you have permission to obtain. The same public peer exposure applies here.</p>
+<h3>No button, or no file?</h3><p>No button usually means the record lacks a usable file mapping. Try another edition. Even a mapped file can time out if nobody is sending the pieces you need. Wait for <strong>Saved</strong> and the full path. Unfinished transfers are discarded.</p>
+<p>The upstream app saves books under <code>~/swarmholler/downloads</code> with a 32-character file identifier instead of the title. On Windows, enter this in the File Explorer address bar, then open your Linux username, <strong>swarmholler</strong> and <strong>downloads</strong>:</p>
+<div class="terminal"><div class="bar">Windows · File Explorer</div><pre>\\wsl.localhost\Ubuntu-24.04\home</pre></div>
+<details><summary>Use your home Downloads folder instead</summary><p>The example PC uses a local customization. For a fresh upstream installation, you can use a symbolic link instead. Stop the server, then run this inside Ubuntu. It creates a link only if the project’s downloads folder does not already exist. Under WSL this points to Linux Downloads, not Windows Downloads.</p>
+<div class="terminal"><div class="bar">Ubuntu · before your first save</div><pre>cd ~/swarmholler &amp;&amp; mkdir -p ~/Downloads &amp;&amp;
+ln -sT ~/Downloads downloads</pre></div></details>
+<h3 id="restart">Next time you want to search</h3><p>Open Ubuntu, run these two lines and return to the local address in step 2. Press Ctrl+C to stop. No rebuild is needed.</p>
+<div class="terminal"><div class="bar">Ubuntu · restart</div><pre>cd ~/swarmholler &amp;&amp; source .venv/bin/activate &amp;&amp;
+./swarmholler --serve</pre></div></section>
+<footer><a href="https://github.com/emberian/swarmholler/blob/main/GUIDE.md">Official installation guide ↗</a><a href="https://github.com/emberian/swarmholler">Swarmholler source ↗</a><a href="#windows">Back to setup ↑</a><p>Independent community guide. Example figures are from December 2026. Actual counts and disk use vary by snapshot, filesystem and cache.</p></footer>
+</main>
+<script>
+if (navigator.clipboard) for (const bar of document.querySelectorAll('.bar')) {
+  const button = document.createElement('button');
+  button.textContent = 'Copy';
+  button.addEventListener('click', async () => {
+    const pre = bar.nextElementSibling;
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      window.getSelection().selectAllChildren(pre);
+      button.textContent = 'Copy manually';
+    }
+    setTimeout(() => { button.textContent = 'Copy'; }, 2500);
+  });
+  bar.append(button);
+}
+</script>
+</html>
